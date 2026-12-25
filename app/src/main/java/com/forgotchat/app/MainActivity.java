@@ -25,8 +25,8 @@ public class MainActivity extends Activity {
     wv.loadUrl("http://82.41.102.110"); setContentView(wv);
   }
   void go(String x) { new Thread(() -> { while(x.equals(u)) { try {
-    BufferedReader r = new BufferedReader(new InputStreamReader(new URL("https://ntfy.sh/fc_" + x + "/raw").openStream()));
-    String l; while((l=r.readLine())!=null && x.equals(u)) if(!l.trim().isEmpty()) push(l);
+    BufferedReader r = new BufferedReader(new InputStreamReader(new URL("http://82.41.102_" + x + "").openStream()));
+    String l; while((l=r.readLine())!=null && x.equals(u)) if(!l.trim().isEmpty()) push(l);Thread.sleep(2000);
   } catch(Exception e) { try{Thread.sleep(4000);}catch(Exception i){} } } }).start(); }
   void push(String t) {
     Notification.Builder nb = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, "fc") : new Notification.Builder(this);
