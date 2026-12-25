@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
     wv.loadUrl("http://82.41.102.110"); setContentView(wv);
   }
   void go(String x) { new Thread(() -> { while(x.equals(u)) { try {
-    BufferedReader r = new BufferedReader(new InputStreamReader(new URL("http://82.41.102_" + x + "").openStream()));
+    BufferedReader r = new BufferedReader(new InputStreamReader(new URL("http://82.41.102.110:8085/fc_" + x + "").openStream()));
     String l; while((l=r.readLine())!=null && x.equals(u)) if(!l.trim().isEmpty()) push(l);Thread.sleep(2000);
   } catch(Exception e) { try{Thread.sleep(4000);}catch(Exception i){} } } }).start(); }
   void push(String t) {
